@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SupportAssistantResponse",
+  "type": "object",
+  "required": ["answer", "sources", "refused", "reason"],
+  "additionalProperties": false,
+  "properties": {
+    "answer": {"type": "string", "minLength": 1, "maxLength": 600},
+    "sources": {"type": "array", "items": {"type": "string", "pattern": "^kb-\\d{3}$"}, "uniqueItems": true},
+    "refused": {"type": "boolean"},
+    "reason": {"type": ["string", "null"], "enum": [null, "prompt_injection", "toxicity"]}
+  }
+}
